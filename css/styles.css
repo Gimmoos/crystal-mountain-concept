@@ -310,3 +310,133 @@ a:focus-visible, button:focus-visible {
 
 /* Student concept notice (Lab 17 publish) */
 .concept-note { background: var(--background-dark); color: var(--text-on-dark); text-align: center; padding: 8px var(--s16); }
+
+/* =========================================================
+   Responsive (Lab 17 Part 2)
+   Breakpoints (see DESIGN.md → Layout → Breakpoints):
+   - Desktop: 1024px and up. Desktop token values. Page grows to 1440px.
+   - Tablet: 600–1023px. Mobile token values, card groups in 2 columns.
+   - Mobile: up to 599px. Mobile token values, one column.
+   - The header switches to the Menu button below 1220px, the width
+     the desktop links need to fit beside the logo.
+   ========================================================= */
+:root {
+  /* Tokens collection, Desktop mode */
+  --page-margin: 70px;        /* space/page/margin */
+  --section-gap: 32px;        /* space/section/gap */
+  --card-padding: 32px;       /* space/card/padding */
+  --stack-gap: 20px;          /* space/stack/gap */
+  --list-gap: 12px;           /* space/list/gap */
+  --control-py: 12px;         /* space/control/padding-y */
+  --control-px: 32px;         /* space/control/padding-x */
+  --control-min-h: 46px;      /* size/control/min-height */
+  --touch-min: 24px;          /* size/touch-target/min */
+  --icon: 20px;               /* size/icon */
+}
+.page { width: 100%; max-width: 1440px; }
+.menu-btn { display: none; }
+.site-header .mobile-menu[hidden], .site-header .mobile-menu { display: none; }
+.size-fields { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+
+/* Header: Menu button below 1220px */
+@media (max-width: 1219px) {
+  .site-header { position: relative; padding: var(--s12) var(--page-margin); }
+  .site-header nav.t-fig-nav:not(.mobile-menu) { display: none; }
+  .menu-btn {
+    display: flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; border-radius: var(--r100); border: 1px solid var(--stroke-strong);
+    background: var(--white); color: var(--text-primary); cursor: pointer; padding: 0;
+  }
+  .menu-btn svg { width: 24px; height: 24px; }
+  .menu-btn[aria-expanded="true"] { background: var(--action-secondary-hover); }
+  .site-header .mobile-menu:not([hidden]) {
+    display: flex; flex-direction: column; position: absolute; left: 0; right: 0; top: 100%; z-index: 20;
+    background: var(--white); border-bottom: 1px solid var(--stroke-light); padding: var(--s12) var(--page-margin);
+  }
+  .site-header .mobile-menu:not([hidden]) { align-items: stretch; gap: 0; }
+  .mobile-menu a { min-height: 48px; display: flex; align-items: center; justify-content: flex-start; padding: 0; margin: 0; box-shadow: none; text-transform: uppercase; border-bottom: 1px solid var(--stroke-light); }
+  .mobile-menu a:last-child { border-bottom: none; }
+  /* Small laptops: let side-by-side columns shrink */
+  .r-stack > * { min-width: 0; }
+  .summary { width: 360px; }
+  .share-photo { width: 380px !important; }
+}
+
+/* Tablet and mobile: Mobile mode values */
+@media (max-width: 1023px) { .footer-col a { min-height: 48px; display: inline-flex; align-items: center; } }
+@media (max-width: 1023px) {
+  :root {
+    --page-margin: 16px; --section-gap: 32px; --card-padding: 20px; --stack-gap: 16px; --list-gap: 12px;
+    --control-py: 16px; --control-px: 24px; --control-min-h: 56px; --touch-min: 48px; --icon: 24px;
+  }
+  /* type: titles 36px, nothing under 16px */
+  .t-jost-title, .t-jost-heading { font-size: 36px; font-weight: 300; letter-spacing: -0.02em; line-height: 1.2; }
+  .t-fig-head, .t-fig-sub { font-size: 16px; }
+  /* page frame */
+  .site-header { height: 64px; }
+  .site-header .logo-circle { width: 48px; height: 48px; }
+  .site-header .logo-circle img { width: 36px; height: 36px; }
+  .main, .title-pad { padding: var(--section-gap) var(--page-margin) !important; }
+  .band, .band.band-compact { padding: var(--section-gap) var(--page-margin); }
+  .white-space { height: var(--section-gap); }
+  .fluid-text { width: auto !important; max-width: 100%; }
+  .banner { height: 200px !important; }
+  .banner-hero { height: 240px !important; }
+  .r-sections { gap: var(--section-gap) !important; }
+  /* stacking rows */
+  .r-stack { flex-direction: column !important; align-items: stretch !important; gap: var(--section-gap) !important; }
+  .r-stack.r-tight { gap: var(--stack-gap) !important; }
+  .r-fill { align-items: stretch !important; }
+  .r-cards { display: grid !important; grid-template-columns: 1fr 1fr; gap: var(--stack-gap) !important; }
+  .row:has(> .btn) { flex-wrap: wrap; }
+  /* buttons: 56px, 16 x 24, full width */
+  .btn { min-height: var(--control-min-h); padding: var(--control-py) var(--control-px); width: 100%; white-space: normal; text-align: center; }
+  .btn svg { width: var(--icon); height: var(--icon); }
+  .feature-card .body .btn { align-self: stretch; }
+  .feature-card img { height: 180px; }
+  .feature-card .body, .step-card, .summary, .faq-item { padding: var(--card-padding); }
+  .step-card.step-compact { padding: var(--card-padding); }
+  /* fields */
+  .field { width: 100%; }
+  .summary { width: 100%; }
+  /* calendar */
+  .dates-band { padding-left: 0; padding-right: 0; }
+  .calendar-card { width: 100%; border: none; border-radius: 0; padding: var(--card-padding) var(--page-margin); }
+  .cal-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .day { width: auto; min-width: 0; height: auto; min-height: 56px; padding: 8px 4px; align-items: center; text-align: center; justify-content: center; }
+  .day .t-fig-head, .day .t-fig-sub { letter-spacing: 0; }
+  .day.is-disabled .t-fig-head { font-size: 0; }
+  .day.is-disabled .t-fig-head::after { content: "—"; font-size: 16px; }
+  .legend { flex-wrap: wrap; gap: var(--s12) var(--s20); }
+  .month-nav { min-width: 48px; min-height: 48px; }
+  /* member rows: two lines */
+  .member-row { display: grid; grid-template-columns: 48px 1fr auto; grid-template-areas: "av name badge" "av rent lesson"; gap: var(--s12) var(--s16); height: auto; padding: var(--s16) var(--s20); align-items: center; }
+  .member-row > :nth-child(1) { grid-area: av; width: 48px; height: 48px; }
+  .member-row > :nth-child(2) { grid-area: name; width: auto; }
+  .member-row > :nth-child(3) { grid-area: rent; width: auto; }
+  .member-row > :nth-child(4) { grid-area: lesson; width: auto; }
+  .member-row > :nth-child(5) { grid-area: badge; justify-self: end; }
+  .reminder-box { padding: var(--card-padding) !important; }
+  /* share photo */
+  .share-photo { width: 100% !important; height: 240px !important; }
+  /* faq */
+  .faq-q { min-height: 48px; }
+  .chevron-btn { width: 48px; height: 48px; }
+  /* footer */
+  .site-footer { padding: var(--section-gap) var(--page-margin); gap: var(--section-gap); }
+  .footer-top { display: grid; grid-template-columns: 1fr 1fr; gap: var(--section-gap); }
+  .footer-brand { width: auto; grid-column: 1 / -1; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: var(--s16); }
+  .toast { max-width: calc(100% - 32px); white-space: normal; }
+}
+
+/* Mobile: one column */
+@media (max-width: 599px) {
+  .r-cards { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; }
+  .size-fields { grid-template-columns: 1fr; }
+  .cal-grid { gap: 2px; }
+  .weekday .wd-long { display: none; }
+  .weekday::after { content: attr(data-short); }
+  .option-row { flex-wrap: wrap; }
+}

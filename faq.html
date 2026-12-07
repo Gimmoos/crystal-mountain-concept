@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=1440">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beginner FAQ · Crystal Mountain Small Beginner Groups</title>
 <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/styles.css">
@@ -23,16 +23,18 @@
     <a href="faq.html">Beginner FAQ</a>
     <a href="reservation.html">My Reservation</a>
   </nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="visually-hidden">Menu</span></button>
+  <nav class="mobile-menu t-fig-nav" id="mobile-menu" aria-label="Menu" hidden><a href="index.html">Home</a><a href="dates.html">Dates &amp; Tickets</a><a href="rentals.html">Rentals &amp; Lessons</a><a href="faq.html">Beginner FAQ</a><a href="reservation.html">My Reservation</a></nav>
 </header>
 <main>
 
 <img class="banner" src="assets/images/friends-with-gear.jpg" alt="Friends walking up the hill carrying skis and a snowboard">
-<section class="main stack" style="gap: 70px;">
+<section class="main stack r-sections" style="gap: 70px;">
   <div class="page-title">
     <h1 class="t-jost-heading">Beginner FAQ</h1>
     <p class="t-jost-body">Everything to know before your first day: what to bring, what the day looks like, and answers to the questions first-timers ask most.</p>
   </div>
-  <div class="row" style="gap: 32px; align-items: stretch;">
+  <div class="row r-stack" style="gap: 32px; align-items: stretch;">
     <div class="stack card-shape bg-pond" id="what-to-bring" style="flex: 1; gap: 16px; padding: 32px;">
       <h2 class="t-jost-sub">What to bring</h2>
       <p class="t-jost-body">Dress in layers and skip cotton. It stays wet and gets cold.</p>
@@ -47,7 +49,7 @@
 </section>
 <section class="band stack" id="your-first-day" style="gap: 32px;">
   <h2 class="t-jost-sub on-dark">Your first day</h2>
-  <div class="row" style="gap: 32px; align-items: stretch;">
+  <div class="row r-cards" style="gap: 32px; align-items: stretch;">
       <div class="step-card bg-pond" style="border-radius: 20px;">
         <span class="num t-fig-sub" style="width: 36px; height: 36px;">1</span>
         <span class="t-fig-sub">8:30 am</span>
@@ -74,7 +76,7 @@
       </div>
   </div>
 </section>
-<section class="main stack" style="gap: 70px;">
+<section class="main stack r-sections" style="gap: 70px;">
   <div class="stack" style="gap: 16px;">
     <h2 class="t-jost-sub">Questions first-timers ask</h2>
     <div class="faq-item">
@@ -98,7 +100,7 @@
       <div class="faq-a" id="a4" role="region" aria-labelledby="q4"><div><p class="t-jost-body">Layers you can take off, a waterproof jacket and pants, and no cotton. See What to bring above.</p></div></div>
     </div>
   </div>
-  <div class="row" style="gap: 32px; align-items: center;">
+  <div class="row r-stack r-tight" style="gap: 32px; align-items: center;">
     <h2 class="t-jost-sub" style="flex: 1;">Ready to plan with your friends?</h2>
     <a class="btn btn-primary" href="dates.html">Start A New Reservation<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>

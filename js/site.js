@@ -296,8 +296,18 @@
     });
   }
 
+
+  /* ---------- mobile menu ---------- */
+  function initMenu() {
+    var btn = document.querySelector(".menu-btn"), menu = document.getElementById("mobile-menu");
+    if (!btn || !menu) return;
+    function set(open) { btn.setAttribute("aria-expanded", open ? "true" : "false"); menu.hidden = !open; }
+    btn.addEventListener("click", function () { set(menu.hidden); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { set(false); btn.focus(); } });
+    document.addEventListener("click", function (e) { if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) set(false); });
+  }
   document.addEventListener("DOMContentLoaded", function () {
-    initCalendar(); initOptions(); initSizes(); initSize(); initShare(); initReminder(); initFaq();
+    initMenu(); initCalendar(); initOptions(); initSizes(); initSize(); initShare(); initReminder(); initFaq();
     render();
   });
 })();

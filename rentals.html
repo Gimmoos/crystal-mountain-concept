@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=1440">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rentals & Lessons · Crystal Mountain Small Beginner Groups</title>
 <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/styles.css">
@@ -23,6 +23,8 @@
     <a href="faq.html">Beginner FAQ</a>
     <a href="reservation.html">My Reservation</a>
   </nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="visually-hidden">Menu</span></button>
+  <nav class="mobile-menu t-fig-nav" id="mobile-menu" aria-label="Menu" hidden><a href="index.html">Home</a><a href="dates.html">Dates &amp; Tickets</a><a href="rentals.html">Rentals &amp; Lessons</a><a href="faq.html">Beginner FAQ</a><a href="reservation.html">My Reservation</a></nav>
 </header>
 <main>
 
@@ -32,9 +34,9 @@
     <h1 class="t-jost-heading">Rentals &amp; Lessons</h1>
     <p class="t-jost-body">Pick what your group needs. Every price is shown here, so nothing is added at checkout. Each friend picks their own gear size and lesson level after you share the link.</p>
   </div>
-  <div class="row" style="gap: 32px;">
+  <div class="row r-stack" style="gap: 32px;">
     <div class="stack" style="gap: 32px; flex: 1;">
-      <div class="row" style="gap: 12px; align-items: center;">
+      <div class="row r-stack r-tight group-size-row" style="gap: 12px; align-items: center;">
         <div class="field">
           <label class="t-fig-sub" for="group-size">Group size</label>
           <div class="field-box"><input id="group-size" type="number" min="2" max="8" value="5" inputmode="numeric"><span class="suffix">people</span><span class="error-icon" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#BA8748" stroke-width="2"/><path d="M12 7v6M12 16.5v.5" stroke="#BA8748" stroke-width="2" stroke-linecap="round"/></svg></span></div>
