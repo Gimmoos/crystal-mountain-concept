@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=1440">
+<title>Reservation in Progress · Crystal Mountain Small Beginner Groups</title>
+<link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/site.js" defer></script>
+</head>
+<body>
+<div class="page">
+<div class="concept-note t-fig-head" role="note">Student concept project, not affiliated with Crystal Mountain.</div>
+<header class="site-header">
+  <nav class="t-fig-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="dates.html">Dates &amp; Tickets</a>
+    <a href="rentals.html">Rentals &amp; Lessons</a>
+  </nav>
+  <a class="logo-circle" href="index.html" aria-label="Crystal Mountain Small Beginner Groups home"><img src="assets/images/logo.svg" alt=""></a>
+  <nav class="t-fig-nav right" aria-label="Help and reservation">
+    <a href="faq.html">Beginner FAQ</a>
+    <a href="reservation.html">My Reservation</a>
+  </nav>
+</header>
+<main>
+
+<img class="banner" style="height: 240px;" src="assets/images/resort-at-night.jpg" alt="The resort village and lit ski runs at night">
+<section class="main stack" style="gap: 32px;">
+  <div class="page-title">
+    <h1 class="t-jost-heading">Reservation in Progress</h1>
+    <p class="t-fig-sub" data-bind="res-summary">Sat, Jan 16  ·  5 people  ·  $600 of $1,000 paid</p>
+  </div>
+  <div class="stack" style="gap: 12px;">
+    <p class="t-jost-body" data-bind="progress-label">Your Group is 60% ready to shred! · 3 of 5 paid</p>
+    <div class="progress-track" role="presentation"><div class="progress-fill" style="width: 60%;"></div></div>
+  </div>
+  <div class="stack" style="gap: 20px;" id="member-list" aria-label="Group members"></div>
+  <div class="row card-shape" style="gap: 32px; align-items: center; padding: 20px 32px; background: var(--background-dark);">
+    <div class="stack" style="gap: 12px; flex: 1;">
+      <h2 class="t-jost-sub on-dark" data-bind="reminder-title">2 friends still need to pay</h2>
+      <p class="t-jost-body on-dark" data-bind="reminder-detail">Jordan and Lily haven’t paid their $200 share yet. We’ll send them the reservation link with a friendly reminder, so you don’t have to ask in the group chat.</p>
+    </div>
+    <button type="button" class="btn btn-primary" id="send-reminder">Send reminder</button>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo-circle"><img src="assets/images/logo.svg" alt=""></span>
+      <span class="t-fig-nav upper">Crystal Mountain</span>
+      <span class="t-jost-body">12500 Crystal Mountain Dr.</span>
+      <span class="t-jost-body">Thompsonville, Michigan 49683</span>
+      <span class="t-jost-body">(855) 995-5146</span>
+      <span class="t-jost-body">(231) 378-2000</span>
+    </div>
+    <div class="footer-col">
+      <span class="t-fig-nav upper">Plan your trip</span>
+      <a class="t-jost-body" href="dates.html">Dates &amp; Tickets</a>
+      <a class="t-jost-body" href="rentals.html">Rentals &amp; Lessons</a>
+      <a class="t-jost-body" href="share.html">Share your Reservation</a>
+      <a class="t-jost-body" href="reservation.html">My Reservation</a>
+    </div>
+    <div class="footer-col">
+      <span class="t-fig-nav upper">Beginners</span>
+      <a class="t-jost-body" href="faq.html">Beginner FAQ</a>
+      <a class="t-jost-body" href="faq.html#what-to-bring">What to bring</a>
+      <a class="t-jost-body" href="faq.html#your-first-day">Your first day</a>
+      <a class="t-jost-body" href="index.html">Small Beginner Groups</a>
+    </div>
+    <div class="footer-col">
+      <span class="t-fig-nav upper">The resort</span>
+      <span class="t-jost-body">Contact Us</span>
+      <span class="t-jost-body">Waivers</span>
+      <span class="t-jost-body">Resort Safety</span>
+      <span class="t-jost-body">Lost &amp; Found</span>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="legal"><span class="t-jost-small">Privacy Policy</span><span class="t-jost-small">Accessibility</span></div>
+    <span class="t-jost-small">&copy; Copyright 2026 Crystal Mountain Michigan</span>
+  </div>
+</footer>
+</div>
+<div class="toast t-fig-body" id="toast" role="status" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="toast-msg"></span></div>
+</body>
+</html>
