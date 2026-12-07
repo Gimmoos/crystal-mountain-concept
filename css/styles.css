@@ -363,7 +363,11 @@ a:focus-visible, button:focus-visible {
 }
 
 /* Tablet and mobile: Mobile mode values */
-@media (max-width: 1023px) { .footer-col a { min-height: 48px; display: inline-flex; align-items: center; } }
+@media (max-width: 1023px) {
+  .footer-col a { min-height: 48px; display: inline-flex; align-items: center; }
+  select, .field-box { min-height: 56px; }
+  label.option, .option { min-height: 48px; }
+}
 @media (max-width: 1023px) {
   :root {
     --page-margin: 16px; --section-gap: 32px; --card-padding: 20px; --stack-gap: 16px; --list-gap: 12px;
