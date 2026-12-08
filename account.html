@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Account · Crystal Mountain Small Beginner Groups</title>
+<link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/site.js" defer></script>
+</head>
+<body>
+<div class="page">
+<div class="concept-note t-fig-head" role="note">Student concept project, not affiliated with Crystal Mountain.</div>
+<header class="site-header">
+  <nav class="t-fig-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="dates.html">Dates &amp; Tickets</a>
+    <a href="rentals.html">Rentals &amp; Lessons</a>
+  </nav>
+  <a class="logo-circle" href="index.html" aria-label="Crystal Mountain Small Beginner Groups home"><img src="assets/images/logo.svg" alt=""></a>
+  <nav class="t-fig-nav right" aria-label="Help and reservation">
+    <a href="faq.html">Beginner FAQ</a>
+    <a href="reservation.html">My Reservation</a>
+    <a class="account-link t-fig-sub" href="account.html" aria-current="page" aria-label="My Account, Maya Lindqvist">M</a>
+  </nav>
+  <div class="header-actions"><a class="account-link t-fig-sub" href="account.html" aria-current="page" aria-label="My Account, Maya Lindqvist">M</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="visually-hidden">Menu</span></button>
+  </div>
+  <nav class="mobile-menu t-fig-nav" id="mobile-menu" aria-label="Menu" hidden><a href="index.html">Home</a><a href="dates.html">Dates &amp; Tickets</a><a href="rentals.html">Rentals &amp; Lessons</a><a href="faq.html">Beginner FAQ</a><a href="reservation.html">My Reservation</a><a href="account.html" aria-current="page">My Account</a></nav>
+</header>
+<main>
+
+<section class="main acct">
+  <div class="acct-profile">
+    <div class="avatar avatar-lg t-jost-sub" aria-hidden="true">M</div>
+    <div class="stack" style="gap: 8px;">
+      <h1 class="t-fig-nav upper">My Account</h1>
+      <p class="t-jost-heading">Maya Lindqvist</p>
+      <p class="t-fig-sub">Group organizer  ·  Member since 2025</p>
+    </div>
+  </div>
+
+  <section class="acct-trip stack" aria-labelledby="trip-h">
+    <h2 class="t-jost-sub" id="trip-h">Upcoming trip</h2>
+    <div class="acct-card stack">
+      <p class="t-fig-head upper" data-bind="trip-details">Sat, Jan 16  ·  5 people  ·  1 day</p>
+      <div class="stack" style="gap: 12px;">
+        <p class="t-jost-body" data-bind="progress-label">Your Group is 60% ready to shred! · 3 of 5 paid</p>
+        <div class="progress-track" role="presentation"><div class="progress-fill" style="width: 60%;"></div></div>
+      </div>
+      <div class="stack acct-members" id="member-list" aria-label="Group members"></div>
+      <a class="btn btn-primary" href="reservation.html">View reservation<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </section>
+
+  <section class="acct-tickets stack" aria-labelledby="tix-h">
+    <h2 class="t-jost-sub" id="tix-h">Tickets &amp; lessons</h2>
+    <div class="acct-pair">
+      <div class="acct-card is-dark card-shape stack">
+        <p class="t-fig-head upper on-dark" data-bind="ticket-name">Day lift ticket</p>
+        <p class="t-jost-sub on-dark" data-bind="acct-dates">Sat, Jan 16</p>
+        <p class="t-jost-body on-dark">Show your QR pass at the ticket window to print your ticket.</p>
+        <div class="chips"><span class="chip t-fig-nav" data-bind="acct-rental">Ski package</span><span class="chip t-fig-nav">Beginner</span></div>
+        <a class="btn btn-secondary" href="dates.html">Change dates</a>
+      </div>
+      <div class="acct-card card-shape stack">
+        <p class="t-fig-head upper">Lesson</p>
+        <p class="t-jost-sub" data-bind="acct-lesson">2-hour beginner group lesson</p>
+        <p class="t-jost-body" data-bind="acct-lesson-detail">9:30 am  ·  Meet at the Ski School sign</p>
+        <div class="chips"><span class="chip t-fig-nav">Small group</span><span class="chip t-fig-nav">Up to 8</span></div>
+        <a class="btn btn-secondary" href="rentals.html">Change lesson</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="acct-settings stack" aria-labelledby="set-h">
+    <h2 class="t-jost-sub" id="set-h">Settings</h2>
+    <div class="acct-card stack">
+      <div class="setting-row">
+        <div class="stack" style="gap: 4px;">
+          <span class="t-fig-body" id="sw-remind-l">Lesson reminders</span>
+          <span class="t-jost-small" id="sw-remind-d">A phone notification 20 minutes before your lesson.</span>
+        </div>
+        <button type="button" class="switch" role="switch" aria-checked="true" aria-labelledby="sw-remind-l" aria-describedby="sw-remind-d" data-name="Lesson reminders"><span class="switch-track"><span class="switch-thumb"></span></span></button>
+      </div>
+      <div class="setting-row">
+        <div class="stack" style="gap: 4px;">
+          <span class="t-fig-body" id="sw-email-l">Email updates</span>
+          <span class="t-jost-small" id="sw-email-d">Snow reports and trip reminders.</span>
+        </div>
+        <button type="button" class="switch" role="switch" aria-checked="false" aria-labelledby="sw-email-l" aria-describedby="sw-email-d" data-name="Email updates"><span class="switch-track"><span class="switch-thumb"></span></span></button>
+      </div>
+      <div class="divider"></div>
+      <div class="stack" style="gap: 12px;">
+        <h3 class="t-fig-head upper">Rental sizes</h3>
+        <div class="line t-jost-body"><span>Boot size (US)</span><span data-bind="acct-boot">Not added yet</span></div>
+        <div class="line t-jost-body"><span>Height</span><span data-bind="acct-height">Not added yet</span></div>
+        <div class="line t-jost-body"><span>Helmet size</span><span data-bind="acct-helmet">Not added yet</span></div>
+        <a class="text-link t-fig-sub" href="rentals.html">Edit on Rentals &amp; Lessons</a>
+      </div>
+      <div class="divider"></div>
+      <div class="stack" style="gap: 12px;">
+        <h3 class="t-fig-head upper">Contact details</h3>
+        <div class="line t-jost-body"><span>Email</span><span>maya.l@example.com</span></div>
+        <div class="line t-jost-body"><span>Phone</span><span>(555) 014-2286</span></div>
+      </div>
+      <div class="divider"></div>
+      <button type="button" class="btn btn-secondary" id="sign-out">Sign out</button>
+    </div>
+  </section>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo-circle"><img src="assets/images/logo.svg" alt=""></span>
+      <span class="t-fig-nav upper">Crystal Mountain</span>
+      <span class="t-jost-body">12500 Crystal Mountain Dr.</span>
+      <span class="t-jost-body">Thompsonville, Michigan 49683</span>
+      <span class="t-jost-body">(855) 995-5146</span>
+      <span class="t-jost-body">(231) 378-2000</span>
+    </div>
+    <div class="footer-col">
+      <span class="t-fig-nav upper">Plan your trip</span>
+      <a class="t-jost-body" href="dates.html">Dates &amp; Tickets</a>
+      <a class="t-jost-body" href="rentals.html">Rentals &amp; Lessons</a>
+      <a class="t-jost-body" href="share.html">Share your Reservation</a>
+      <a class="t-jost-body" href="reservation.html">My Reservation</a>
+      <a class="t-jost-body" href="account.html">My Account</a>
+    </div>
+    <div class="footer-col">
+      <span class="t-fig-nav upper">Beginners</span>
+      <a class="t-jost-body" href="faq.html">Beginner FAQ</a>
+      <a class="t-jost-body" href="faq.html#what-to-bring">What to bring</a>
+      <a class="t-jost-body" href="faq.html#your-first-day">Your first day</a>
+      <a class="t-jost-body" href="index.html">Small Beginner Groups</a>
+    </div>
+    <div class="footer-col">
+      <span class="t-fig-nav upper">The resort</span>
+      <span class="t-jost-body">Contact Us</span>
+      <span class="t-jost-body">Waivers</span>
+      <span class="t-jost-body">Resort Safety</span>
+      <span class="t-jost-body">Lost &amp; Found</span>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="legal"><span class="t-jost-small">Privacy Policy</span><span class="t-jost-small">Accessibility</span></div>
+    <span class="t-jost-small">&copy; Copyright 2026 Crystal Mountain Michigan</span>
+  </div>
+</footer>
+</div>
+<div class="toast t-fig-body" id="toast" role="status" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="toast-msg"></span></div>
+</body>
+</html>

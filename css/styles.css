@@ -444,3 +444,92 @@ a:focus-visible, button:focus-visible {
   .weekday::after { content: attr(data-short); }
   .option-row { flex-wrap: wrap; }
 }
+
+/* =========================================================
+   Account page (Lab 22). Phone first, then two columns at 1220px+.
+   Demo only: the switches and Sign out change the screen, nothing is saved or sent.
+   ========================================================= */
+/* Header account avatar */
+.account-link {
+  width: 48px; height: 48px; flex: none; border-radius: var(--r100);
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--background-accent); color: var(--text-primary); letter-spacing: 0 !important;
+}
+.site-header nav a.account-link:hover, .account-link:hover { text-decoration: none; background: var(--action-secondary-hover); }
+.account-link[aria-current="page"] { box-shadow: inset 0 0 0 3px var(--stroke-strong); }
+.header-actions { display: none; }
+@media (max-width: 1219px) {
+  .header-actions { display: flex; align-items: center; gap: var(--s12); }
+}
+
+/* Layout */
+.acct { display: flex; flex-direction: column; gap: var(--section-gap); }
+.acct > section { gap: var(--stack-gap); }
+.acct-profile { display: flex; align-items: center; gap: var(--s20); }
+.avatar-lg { width: 96px; height: 96px; }
+.acct-card {
+  background: var(--white); box-shadow: inset 0 0 0 1px var(--stroke-light);
+  border-radius: var(--r20); padding: var(--card-padding); gap: var(--stack-gap);
+}
+.acct-card.card-shape { border-radius: var(--r20) var(--r20) var(--r70) var(--r20); }
+.acct-card.is-dark { background: var(--background-dark); box-shadow: none; }
+.acct-card .btn { align-self: flex-start; }
+.acct-members { gap: var(--list-gap); }
+.acct-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--stack-gap); }
+.acct-pair .acct-card .spacer { flex: 1; }
+
+/* Chip: pond pill, not tappable */
+.chips { display: flex; flex-wrap: wrap; gap: var(--s12); }
+.chip { background: var(--background-accent); color: var(--text-primary); padding: var(--s12) var(--s16); border-radius: var(--r100); letter-spacing: 0.02em; }
+
+/* Settings rows and the on/off switch */
+.setting-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s16); min-height: 48px; }
+.line { gap: var(--s16); }
+.line > :last-child { text-align: right; overflow-wrap: anywhere; }
+.switch {
+  flex: none; width: 64px; height: 48px; padding: 0; border: none; background: none; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; border-radius: var(--r100);
+}
+.switch-track {
+  position: relative; width: 52px; height: 32px; border-radius: var(--r100);
+  background: var(--white); box-shadow: inset 0 0 0 2px var(--stroke-light); transition: background-color .15s ease;
+}
+.switch-thumb {
+  position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: var(--r100);
+  background: var(--background-accent); transition: transform .15s ease, background-color .15s ease;
+}
+.switch:hover .switch-track { box-shadow: inset 0 0 0 2px var(--stroke-strong); }
+.switch[aria-checked="true"] .switch-track { background: var(--background-dark); box-shadow: none; }
+.switch[aria-checked="true"] .switch-thumb { transform: translateX(20px); background: var(--white); }
+.switch:focus-visible { outline: 3px solid var(--focus); outline-offset: 0; }
+.text-link { display: inline-flex; align-items: center; min-height: 48px; align-self: flex-start; text-decoration: underline; text-underline-offset: 4px; }
+.text-link:hover { text-decoration-thickness: 2px; }
+
+/* Desktop: profile across the top, trip and tickets left, settings right */
+@media (min-width: 1220px) {
+  .acct {
+    display: grid; grid-template-columns: minmax(0, 1fr) 440px; column-gap: var(--section-gap); row-gap: var(--section-gap);
+    grid-template-areas: "profile profile" "trip settings" "tickets settings"; align-items: start;
+  }
+  .acct-profile { grid-area: profile; }
+  .acct-trip { grid-area: trip; }
+  .acct-tickets { grid-area: tickets; }
+  .acct-settings { grid-area: settings; }
+}
+/* Tablet and phone */
+@media (max-width: 1023px) {
+  .avatar-lg { width: 72px; height: 72px; }
+  .acct-card .btn { align-self: stretch; }
+}
+@media (max-width: 1219px) {
+  .acct-members .member-row { display: grid; grid-template-columns: 48px 1fr auto; grid-template-areas: "av name badge" "av rent lesson"; gap: var(--s12) var(--s16); height: auto; padding: var(--s16) var(--s20); align-items: center; }
+  .acct-members .member-row > :nth-child(1) { grid-area: av; width: 48px; height: 48px; }
+  .acct-members .member-row > :nth-child(2) { grid-area: name; width: auto; }
+  .acct-members .member-row > :nth-child(3) { grid-area: rent; width: auto; }
+  .acct-members .member-row > :nth-child(4) { grid-area: lesson; width: auto; }
+  .acct-members .member-row > :nth-child(5) { grid-area: badge; justify-self: end; }
+}
+@media (max-width: 599px) {
+  .acct-pair { grid-template-columns: 1fr; }
+}
+.badge { white-space: nowrap; flex: none; }

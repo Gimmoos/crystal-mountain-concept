@@ -103,6 +103,13 @@
       "reminder-title": unpaid.length === 1 ? "1 friend still needs to pay" : unpaid.length + " friends still need to pay",
       "reminder-detail": joinNames(unpaid) + (unpaid.length === 1 ? " hasn’t" : " haven’t") + " paid their " + money(t.pp) + " share yet. We’ll send them the reservation link with a friendly reminder, so you don’t have to ask in the group chat.",
       "reminder-names": joinNames(unpaid),
+      "acct-dates": t.label,
+      "acct-rental": RENTALS[state.rental].label,
+      "acct-lesson": state.lesson === "none" ? "No lesson booked" : LESSONS[state.lesson].label,
+      "acct-lesson-detail": state.lesson === "none" ? "Add a beginner lesson on Rentals & Lessons." : (state.lesson === "full" ? "9:30 am to 3:30 pm" : "9:30 to 11:30 am") + "  ·  Meet at the Ski School sign",
+      "acct-boot": state.sizes.boot ? "US " + state.sizes.boot : "Not added yet",
+      "acct-height": state.sizes.height ? state.sizes.height + " in" : "Not added yet",
+      "acct-helmet": ({ S: "Small", M: "Medium", L: "Large", XL: "X-Large", "not-sure": "Not sure" })[state.sizes.helmet] || "Not added yet",
       "_pct": pct
     };
   }
@@ -284,6 +291,23 @@
     });
   }
 
+  /* ---------- account (demo only: nothing is saved or sent) ---------- */
+  function initAccount() {
+    document.querySelectorAll(".switch[role=switch]").forEach(function (sw) {
+      sw.addEventListener("click", function () {
+        var on = sw.getAttribute("aria-checked") !== "true";
+        sw.setAttribute("aria-checked", on ? "true" : "false");
+        toast(sw.getAttribute("data-name") + (on ? " on" : " off") + ". Demo only, nothing is saved.");
+      });
+    });
+    var out = document.getElementById("sign-out");
+    if (out) out.addEventListener("click", function () { window.location.href = "index.html#signed-out"; });
+    if (window.location.hash === "#signed-out") {
+      toast("Signed out. This is a demo.");
+      if (history.replaceState) history.replaceState(null, "", window.location.pathname);
+    }
+  }
+
   /* ---------- FAQ accordion ---------- */
   function initFaq() {
     document.querySelectorAll(".faq-item").forEach(function (item) {
@@ -307,7 +331,7 @@
     document.addEventListener("click", function (e) { if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) set(false); });
   }
   document.addEventListener("DOMContentLoaded", function () {
-    initMenu(); initCalendar(); initOptions(); initSizes(); initSize(); initShare(); initReminder(); initFaq();
+    initMenu(); initCalendar(); initOptions(); initSizes(); initSize(); initShare(); initReminder(); initFaq(); initAccount();
     render();
   });
 })();
